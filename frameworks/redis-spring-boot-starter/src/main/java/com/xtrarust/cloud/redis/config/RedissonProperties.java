@@ -3,7 +3,7 @@ package com.xtrarust.cloud.redis.config;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import org.redisson.config.*;
-import org.springframework.boot.autoconfigure.data.redis.RedisProperties;
+import org.springframework.boot.data.redis.autoconfigure.DataRedisProperties;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 
 import java.time.Duration;
@@ -175,11 +175,11 @@ public class RedissonProperties {
      * 注：username、password、connectTimeout、timeout与clientName通过Spring Data Redis属性进行配置
      *
      * @see org.redisson.config.BaseConfig
-     * @see RedisProperties#getUsername()
-     * @see RedisProperties#getPassword()
-     * @see RedisProperties#getConnectTimeout()
-     * @see RedisProperties#getTimeout()
-     * @see RedisProperties#getClientName()
+     * @see DataRedisProperties#getUsername()
+     * @see DataRedisProperties#getPassword()
+     * @see DataRedisProperties#getConnectTimeout()
+     * @see DataRedisProperties#getTimeout()
+     * @see DataRedisProperties#getClientName()
      */
     @Data
     @NoArgsConstructor
@@ -295,9 +295,9 @@ public class RedissonProperties {
      * 注：address、database通过Spring Data Redis属性进行配置
      *
      * @see org.redisson.config.SingleServerConfig
-     * @see RedisProperties#getHost()
-     * @see RedisProperties#getPort()
-     * @see RedisProperties#getDatabase()
+     * @see DataRedisProperties#getHost()
+     * @see DataRedisProperties#getPort()
+     * @see DataRedisProperties#getDatabase()
      */
     @Data
     @NoArgsConstructor
@@ -428,8 +428,8 @@ public class RedissonProperties {
      * 注：masterName、sentinelUsername、sentinelPassword、database通过Spring Data Redis属性进行配置
      *
      * @see org.redisson.config.SentinelServersConfig
-     * @see RedisProperties#getSentinel()
-     * @see RedisProperties#getDatabase()
+     * @see DataRedisProperties#getSentinel()
+     * @see DataRedisProperties#getDatabase()
      */
     @Data
     @NoArgsConstructor
@@ -463,7 +463,7 @@ public class RedissonProperties {
      * 注：nodeAddresses通过Spring Data Redis属性进行配置
      *
      * @see org.redisson.config.ClusterServersConfig
-     * @see RedisProperties#getCluster()
+     * @see DataRedisProperties#getCluster()
      */
     @Data
     @NoArgsConstructor

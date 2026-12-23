@@ -33,7 +33,7 @@ import java.util.Objects;
  * </ul>
  */
 @AutoConfiguration
-@EnableConfigurationProperties({org.springframework.boot.autoconfigure.cache.CacheProperties.class, CacheProperties.class})
+@EnableConfigurationProperties({org.springframework.boot.cache.autoconfigure.CacheProperties.class, CacheProperties.class})
 @EnableCaching
 public class RedisCacheAutoConfiguration {
 
@@ -44,7 +44,7 @@ public class RedisCacheAutoConfiguration {
      */
     @Bean
     @Primary
-    public RedisCacheConfiguration redisCacheConfiguration(org.springframework.boot.autoconfigure.cache.CacheProperties cacheProperties) {
+    public RedisCacheConfiguration redisCacheConfiguration(org.springframework.boot.cache.autoconfigure.CacheProperties cacheProperties) {
         RedisCacheConfiguration config = RedisCacheConfiguration.defaultCacheConfig();
         // 设置使用 : 单冒号，而不是双 :: 冒号，避免 Redis Desktop Manager 多余空格
         // 详细可见 https://blog.csdn.net/chuixue24/article/details/103928965 博客
@@ -62,7 +62,7 @@ public class RedisCacheAutoConfiguration {
                 RedisSerializationContext.SerializationPair.fromSerializer(buildRedisSerializer()));
 
         // 设置 CacheProperties.Redis 的属性
-        org.springframework.boot.autoconfigure.cache.CacheProperties.Redis redisProperties = cacheProperties.getRedis();
+        org.springframework.boot.cache.autoconfigure.CacheProperties.Redis redisProperties = cacheProperties.getRedis();
         if (redisProperties.getTimeToLive() != null) {
             config = config.entryTtl(redisProperties.getTimeToLive());
         }

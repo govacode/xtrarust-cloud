@@ -11,7 +11,7 @@ import com.xtrarust.cloud.common.util.StringUtils;
 import com.xtrarust.cloud.redis.lock.DistributedLock;
 import com.xtrarust.cloud.redis.lock.RedisDistributedLock;
 import lombok.extern.slf4j.Slf4j;
-import org.redisson.api.NameMapper;
+import org.redisson.config.NameMapper;
 import org.redisson.api.RedissonClient;
 import org.redisson.client.codec.StringCodec;
 import org.redisson.codec.CompositeCodec;
