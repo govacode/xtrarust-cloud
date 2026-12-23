@@ -19,7 +19,7 @@ services:
     ports:
       - "3306:3306"
   nacos:
-    image: nacos/nacos-server:v2.5.2
+    image: nacos/nacos-server:v3.1.1
     container_name: nacos
     restart: always
     depends_on:
@@ -46,6 +46,7 @@ services:
       - "./nacos/data:/home/nacos/data"
       - "./nacos/logs:/home/nacos/logs"
     ports:
+      - "8080:8080"
       - "8848:8848"
       - "9848:9848" # gRPC 客户端连接端口
       - "9849:9849" # gRPC 服务端端口
