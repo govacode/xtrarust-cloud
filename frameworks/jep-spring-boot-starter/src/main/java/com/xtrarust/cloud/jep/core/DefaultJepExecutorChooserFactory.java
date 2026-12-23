@@ -53,7 +53,7 @@ public class DefaultJepExecutorChooserFactory implements JepExecutorChooserFacto
 
         @Override
         public JepExecutor next() {
-            return executors[(int) Math.abs(idx.getAndIncrement() % executors.length)];
+            return executors[Math.floorMod(idx.getAndIncrement(), executors.length)];
         }
     }
 }
